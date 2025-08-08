@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escanear Código QR</title>
+  <link rel="stylesheet" href="estilos[1].css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <style>
+    /* Estilos específicos para lector QR */
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .header-qr {
+      background-color: #aad6ec42;
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    .header-qr h1 {
+      color: #0794db;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .header-qr p {
+      color: #666;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .qr-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #0794db;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .qr-instrucciones {
+      background-color: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid #0794db;
+    }
+
+    .qr-instrucciones h3 {
+      color: #0794db;
+      margin: 0 0 1rem 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .qr-instrucciones ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: #666;
+    }
+
+    .qr-instrucciones li {
+      margin: 0.5rem 0;
+      line-height: 1.4;
+    }
+
+    #qr-reader {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      border: 2px solid #0794db;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f8f9fa;
+    }
+
+    .qr-status {
+      text-align: center;
+      margin: 1rem 0;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .qr-status.iniciando {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+
+    .qr-status.activo {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .qr-status.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .controles-qr {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    .btn-control {
+      background-color: #0794db;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: "Quicksand", sans-serif;
+      margin: 0 0.5rem;
+    }
+
+    .btn-control:hover {
+      background-color: #0578b8;
+    }
+
+    .btn-control:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+
+    .btn-detener {
+      background-color: #dc3545;
+    }
+
+    .btn-detener:hover {
+      background-color: #c82333;
+    }
+
+    /* Header estandarizado */
+    .auth-buttons {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .user-info {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .user-welcome {
+      color: #0794db;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-register {
+      background-color: #28a745;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    .btn-register:hover {
+      background-color: #218838;
+    }
+
+    .btn-logout {
+      background-color: #dc3545;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-logout:hover {
+      background-color: #c82333;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        margin: 1rem auto;
+        padding: 0 1rem;
+      }
+
+      .header-qr h1 {
+        font-size: 1.5rem;
+      }
+
+      .qr-container {
+        padding: 1.5rem;
+      }
+
+      #qr-reader {
+        max-width: 300px;
+      }
+
+      .btn-control {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- HEADER ESTANDARIZADO PARA TODO EL SISTEMA -->
+<header>
+  <div class="logo">UNIVERSIDAD ICEL</div>
+  <nav class="menu">
+    <ul>
+      <li><a href="biblioteca.html">Inicio</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="lector_qr.html">Escanear QR</a></li>
+      <!-- Mostrar botones solo si NO hay usuario logueado -->
+      <div class="auth-buttons" id="authButtons">
+        <a href="#" class="btn-login" id="loginBtn">INICIAR SESIÓN</a>
+        <a href="#" class="btn-register" id="registerBtn">REGISTRARSE</a>
+      </div>
+      <!-- Mostrar información de usuario solo si HAY usuario logueado -->
+      <div class="user-info" id="userInfo" style="display: none;">
+        <span class="user-welcome" id="userWelcome"></span>
+        <a href="#" class="btn-logout" id="logoutBtn">CERRAR SESIÓN</a>
+      </div>
+    </ul>
+  </nav>
+</header>
+
+  <main>
+    <div class="header-qr">
+      <h1>Escanear Código QR</h1>
+      <p>Escanea el código QR del libro para acceder a su información SoyGay (furby)</p>
+    </div>
+
+    <div class="qr-container">
+      
+
+      <div class="qr-status iniciando" id="qrStatus">
+        📷 Inicializando cámara...
+      </div>
+
+      <div id="qr-reader"></div>
+
+      <div class="controles-qr">
+        <button class="btn-control" id="btnIniciar" onclick="iniciarLector()">📷 Iniciar escáner</button>
+        <button class="btn-control btn-detener" id="btnDetener" onclick="detenerLector()" style="display: none;">⏹️ Detener</button>
+      </div>
+
+      <div class="qr-instrucciones">
+        <h3>📱 Instrucciones de uso:</h3>
+        <ul>
+          <li>Asegúrate de tener buena iluminación</li>
+          <li>Coloca el código QR dentro del marco de la cámara</li>
+          <li>Mantén el dispositivo estable hasta que se detecte</li>
+          <li>El sistema te redirigirá automáticamente al libro</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Contactos: atencion@icel.edu.mx &nbsp;&nbsp; | &nbsp;&nbsp; Aviso de privacidad &nbsp;&nbsp; | &nbsp;&nbsp; Términos y condiciones</p>
+  </footer>
+
+  <script>
+    let html5QrCode = null;
+    let usuario = null;
+    let lectorActivo = false;
+
+    // Control de visibilidad del header según usuario logueado
+    function actualizarHeader() {
+      const usuarioData = localStorage.getItem('usuario');
+      const authButtons = document.getElementById('authButtons');
+      const userInfo = document.getElementById('userInfo');
+      const userWelcome = document.getElementById('userWelcome');
+
+      if (usuarioData) {
+        const userData = JSON.parse(usuarioData);
+        authButtons.style.display = 'none';
+        userInfo.style.display = 'flex';
+        userWelcome.textContent = `Bienvenido, ${userData.nombre}`;
+        return userData;
+      } else {
+        authButtons.style.display = 'flex';
+        userInfo.style.display = 'none';
+        return null;
+      }
+    }
+
+    // Actualizar estado del lector
+    function actualizarEstado(mensaje, tipo = 'iniciando') {
+      const status = document.getElementById('qrStatus');
+      status.textContent = mensaje;
+      status.className = `qr-status ${tipo}`;
+    }
+
+    // Controlar botones
+    function controlarBotones(lectorActivo) {
+      const btnIniciar = document.getElementById('btnIniciar');
+      const btnDetener = document.getElementById('btnDetener');
+      
+      if (lectorActivo) {
+        btnIniciar.style.display = 'none';
+        btnDetener.style.display = 'inline-block';
+      } else {
+        btnIniciar.style.display = 'inline-block';
+        btnDetener.style.display = 'none';
+      }
+    }
+
+    async function iniciarLector() {
+      if (!usuario) {
+        alert('⚠️ Debes iniciar sesión para usar el escáner QR');
+        return;
+      }
+
+      try {
+        actualizarEstado('📷 Iniciando cámara...', 'iniciando');
+        
+        html5QrCode = new Html5Qrcode("qr-reader");
+        
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          { 
+            fps: 10, 
+            qrbox: { width: 250, height: 250 },
+            aspectRatio: 1.0
+          },
+          onScanSuccess,
+          onScanFailure
+        );
+
+        lectorActivo = true;
+        actualizarEstado('✅ Escáner activo - Apunta al código QR', 'activo');
+        controlarBotones(true);
+        
+      } catch (error) {
+        console.error('Error al iniciar el lector:', error);
+        actualizarEstado('❌ Error al acceder a la cámara', 'error');
+        lectorActivo = false;
+        controlarBotones(false);
+      }
+    }
+
+    async function detenerLector() {
+      if (html5QrCode && lectorActivo) {
+        try {
+          await html5QrCode.stop();
+          html5QrCode = null;
+          lectorActivo = false;
+          actualizarEstado('⏹️ Escáner detectado', 'iniciando');
+          controlarBotones(false);
+        } catch (error) {
+          console.error('Error al detener el lector:', error);
+        }
+      }
+    }
+
+    function onScanSuccess(decodedText, decodedResult) {
+      console.log(`Código detectado: ${decodedText}`);
+      
+      // Detener el lector inmediatamente
+      detenerLector();
+      
+      // Validar y procesar el código QR
+      if (decodedText.includes("libro/") || /^\d+$/.test(decodedText)) {
+        const id = decodedText.includes("libro/") 
+          ? decodedText.split("/").pop() 
+          : decodedText;
+          
+        actualizarEstado('✅ Código válido detectado - Redirigiendo...', 'activo');
+        
+        setTimeout(() => {
+          window.location.href = `detalle_libro.html?id=${id}`;
+        }, 1000);
+      } else {
+        actualizarEstado('❌ Código QR no válido para libros', 'error');
+        setTimeout(() => {
+          actualizarEstado('📷 Listo para escanear', 'iniciando');
+        }, 3000);
+      }
+    }
+
+    function onScanFailure(error) {
+      // Manejar errores de escaneo silenciosamente
+      // Solo logear para debugging si es necesario
+      // console.warn(`Error de escaneo: ${error}`);
+    }
+
+    // Cerrar sesión
+    document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+        if (lectorActivo) {
+          detenerLector();
+        }
+        localStorage.removeItem('usuario');
+        window.location.href = 'biblioteca.html';
+      }
+    });
+
+    // Inicializar página
+    window.addEventListener('DOMContentLoaded', function() {
+      usuario = actualizarHeader();
+      actualizarEstado('📱 Presiona "Iniciar escáner" para comenzar', 'iniciando');
+    });
+
+    // Limpiar al salir de la página
+    window.addEventListener('beforeunload', function() {
+      if (lectorActivo) {
+        detenerLector();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalle del Libro</title>
+  <link rel="stylesheet" href="estilos[1].css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos específicos para detalle del libro */
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .header-detalle {
+      background-color: #aad6ec42;
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    .header-detalle h1 {
+      color: #0794db;
+      font-size: 1.8rem;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .card-detalle {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #0794db;
+      overflow: hidden;
+    }
+
+    .libro-titulo {
+      background-color: #f6f6f6;
+      padding: 1.5rem;
+      border-bottom: 1px solid #e1e1e1;
+    }
+
+    .libro-titulo h2 {
+      color: #0794db;
+      font-size: 1.5rem;
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .libro-contenido {
+      padding: 1.5rem;
+    }
+
+    .detalle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .detalle-item {
+      background-color: #f8f9fa;
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 3px solid #0794db;
+    }
+
+    .detalle-item strong {
+      color: #333;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .detalle-item span {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .estado-disponible {
+      color: #28a745 !important;
+      font-weight: 600;
+    }
+
+    .estado-prestado {
+      color: #28a745 !important;
+      font-weight: 600;
+    }
+
+    .acciones {
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+
+    .btn-accion {
+      background-color: #0794db;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: "Quicksand", sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.5rem;
+    }
+
+    .btn-accion:hover {
+      background-color: #0578b8;
+    }
+
+    .btn-devolver {
+      background-color: #28a745;
+    }
+
+    .btn-devolver:hover {
+      background-color: #218838;
+    }
+
+    .btn-volver {
+      background-color: #6c757d;
+    }
+
+    .btn-volver:hover {
+      background-color: #545b62;
+    }
+
+    .qr-seccion {
+      background-color: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .qr-seccion h3 {
+      color: #0794db;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .qr-seccion img {
+      max-width: 200px;
+      border: 2px solid #e1e1e1;
+      border-radius: 8px;
+      background-color: white;
+      padding: 10px;
+    }
+
+    .qr-seccion .no-qr {
+      color: #666;
+      font-style: italic;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    .error {
+      text-align: center;
+      padding: 2rem;
+      background-color: #f8d7da;
+      color: #721c24;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    /* Header estandarizado */
+    .auth-buttons {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .user-info {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .user-welcome {
+      color: #0794db;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-register {
+      background-color: #28a745;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    .btn-register:hover {
+      background-color: #218838;
+    }
+
+    .btn-logout {
+      background-color: #dc3545;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-logout:hover {
+      background-color: #c82333;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        margin: 1rem auto;
+        padding: 0 1rem;
+      }
+
+      .header-detalle h1 {
+        font-size: 1.5rem;
+      }
+
+      .detalle-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+
+      .libro-titulo,
+      .libro-contenido {
+        padding: 1rem;
+      }
+
+      .btn-accion {
+        display: block;
+        width: 100%;
+        margin: 0.3rem 0;
+      }
+
+      .qr-seccion img {
+        max-width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+ <!-- HEADER ESTANDARIZADO PARA TODO EL SISTEMA -->
+<header>
+  <div class="logo">UNIVERSIDAD ICEL</div>
+  <nav class="menu">
+    <ul>
+      <li><a href="biblioteca.html">Inicio</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="lector_qr.html">Escanear QR</a></li>
+      <!-- Mostrar botones solo si NO hay usuario logueado -->
+      <div class="auth-buttons" id="authButtons">
+        <a href="#" class="btn-login" id="loginBtn">INICIAR SESIÓN</a>
+        <a href="#" class="btn-register" id="registerBtn">REGISTRARSE</a>
+      </div>
+      <!-- Mostrar información de usuario solo si HAY usuario logueado -->
+      <div class="user-info" id="userInfo" style="display: none;">
+        <span class="user-welcome" id="userWelcome"></span>
+        <a href="#" class="btn-logout" id="logoutBtn">CERRAR SESIÓN</a>
+      </div>
+    </ul>
+  </nav>
+</header>
+
+  <main>
+    <div class="header-detalle">
+      <h1>Información del Libro</h1>
+    </div>
+
+    <div id="detalleLibro">
+      <div class="loading">📚 Cargando información del libro...</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Contactos: atencion@icel.edu.mx &nbsp;&nbsp; | &nbsp;&nbsp; Aviso de privacidad &nbsp;&nbsp; | &nbsp;&nbsp; Términos y condiciones</p>
+  </footer>
+
+  <script>
+    const contenedor = document.getElementById("detalleLibro");
+    const params = new URLSearchParams(window.location.search);
+    const idLibro = params.get("id");
+    let usuario = null;
+
+    // Control de visibilidad del header según usuario logueado
+    function actualizarHeader() {
+      const usuarioData = localStorage.getItem('usuario');
+      const authButtons = document.getElementById('authButtons');
+      const userInfo = document.getElementById('userInfo');
+      const userWelcome = document.getElementById('userWelcome');
+
+      if (usuarioData) {
+        const userData = JSON.parse(usuarioData);
+        authButtons.style.display = 'none';
+        userInfo.style.display = 'flex';
+        userWelcome.textContent = `Bienvenido, ${userData.nombre}`;
+        return userData;
+      } else {
+        authButtons.style.display = 'flex';
+        userInfo.style.display = 'none';
+        return null;
+      }
+    }
+
+    // Verificar autenticación y cargar datos
+    window.addEventListener('DOMContentLoaded', function() {
+      usuario = actualizarHeader();
+      
+      if (!usuario) {
+        contenedor.innerHTML = '<div class="error">⚠️ Debes iniciar sesión para ver esta información.</div>';
+        return;
+      }
+
+      if (!idLibro) {
+        contenedor.innerHTML = '<div class="error">⚠️ ID de libro no especificado.</div>';
+        return;
+      }
+
+      cargarLibro();
+    });
+
+    async function cargarLibro() {
+      try {
+        const res = await fetch(`http://localhost:5000/libros/${idLibro}`);
+        
+        if (!res.ok) {
+          throw new Error('Error al obtener la información del libro');
+        }
+        
+        const libro = await res.json();
+
+        if (!libro || libro.error) {
+          contenedor.innerHTML = '<div class="error">📚 Libro no encontrado.</div>';
+          return;
+        }
+
+        mostrarDetalleLibro(libro);
+      } catch (error) {
+        console.error('Error:', error);
+        contenedor.innerHTML = '<div class="error">❌ Error al cargar la información. Intenta nuevamente.</div>';
+      }
+    }
+
+    function mostrarDetalleLibro(libro) {
+      const estadoClass = libro.estado === 'Disponible' ? 'estado-disponible' : 'estado-prestado';
+      
+      contenedor.innerHTML = `
+        <div class="card-detalle">
+          <div class="libro-titulo">
+            <h2>${libro.titulo || 'Título no disponible'}</h2>
+          </div>
+          
+          <div class="libro-contenido">
+            <div class="detalle-grid">
+              <div class="detalle-item">
+                <strong>Autor(es):</strong>
+                <span>${libro.autores || "No especificado"}</span>
+              </div>
+              <div class="detalle-item">
+                <strong>Sección:</strong>
+                <span>${libro.seccion || "General"}</span>
+              </div>
+              <div class="detalle-item">
+                <strong>Editorial:</strong>
+                <span>${libro.editorial || "No especificada"}</span>
+              </div>
+              <div class="detalle-item">
+                <strong>Año:</strong>
+                <span>${libro.anio || "No especificado"}</span>
+              </div>
+              <div class="detalle-item">
+                <strong>Estado:</strong>
+                <span class="${estadoClass}">${libro.estado || 'No disponible'}</span>
+              </div>
+              <div class="detalle-item">
+                <strong>ISBN:</strong>
+                <span>${libro.isbn || "No especificado"}</span>
+              </div>
+            </div>
+
+            <div class="acciones">
+              ${generarBotonesAccion(libro)}
+              <a href="catalogo.html" class="btn-accion btn-volver">← Volver al catálogo</a>
+            </div>
+
+            ${generarSeccionQR(libro)}
+          </div>
+        </div>
+      `;
+    }
+
+    function generarBotonesAccion(libro) {
+      if (libro.estado === "Disponible" || libro.estado === "disponible") {
+        return `<button class="btn-accion" onclick="realizarPrestamo(${libro.id_libro})">📚 Solicitar préstamo</button>`;
+      } else {
+        return `<button class="btn-accion btn-devolver" onclick="realizarDevolucion(${libro.id_libro})">✅ Devolver libro</button>`;
+      }
+    }
+
+    function generarSeccionQR(libro) {
+      return `
+        <div class="qr-seccion">
+          <h3>Código QR del Libro</h3>
+          ${libro.codigo_qr 
+            ? `<img src="http://localhost:5000/static/qr/${libro.codigo_qr}" alt="Código QR - ${libro.titulo}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+               <div class="no-qr" style="display:none;">QR no disponible</div>`
+            : `<div class="no-qr">📱 Código QR no generado para este libro</div>`
+          }
+        </div>
+      `;
+    }
+
+    async function realizarPrestamo(id) {
+      if (!confirm('¿Confirmas que deseas solicitar el préstamo de este libro?')) {
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5000/prestamos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ 
+            id_libro: id, 
+            id_usuario: usuario.id_usuario 
+          })
+        });
+
+        const resultado = await res.json();
+        
+        if (res.ok) {
+          alert("✅ Préstamo realizado correctamente.");
+          cargarLibro(); // Recargar información
+        } else {
+          alert("❌ Error: " + (resultado.error || "No se pudo realizar el préstamo."));
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert("❌ Error de conexión. Intenta nuevamente.");
+      }
+    }
+
+    async function realizarDevolucion(id) {
+      if (!confirm('¿Confirmas que deseas devolver este libro?')) {
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5000/devoluciones", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id_libro: id })
+        });
+
+        const resultado = await res.json();
+        
+        if (res.ok) {
+          alert("✅ Devolución realizada correctamente.");
+          cargarLibro(); // Recargar información
+        } else {
+          alert("❌ Error: " + (resultado.error || "No se pudo realizar la devolución."));
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert("❌ Error de conexión. Intenta nuevamente.");
+      }
+    }
+
+    // Cerrar sesión
+    document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+        localStorage.removeItem('usuario');
+        window.location.href = 'biblioteca.html';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo de Libros</title>
+  <link rel="stylesheet" href="estilos[1].css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos específicos del catálogo manteniendo identidad visual */
+    main {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #fff;
+    }
+
+    .header-catalogo {
+      background-color: #aad6ec42;
+      padding: 2rem 0;
+      margin: -2rem -2rem 2rem -2rem;
+      text-align: center;
+      border-bottom: 1px solid #e1e1e1;
+    }
+
+    .header-catalogo h1 {
+      color: #0794db;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .header-catalogo p {
+      color: #666;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background-color: #f6f6f6;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filtros input,
+    .filtros select {
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 2px solid #e1e1e1;
+      background-color: white;
+      color: #333;
+      font-family: "Quicksand", sans-serif;
+      min-width: 250px;
+      transition: border-color 0.3s ease;
+    }
+
+    .filtros input:focus,
+    .filtros select:focus {
+      outline: none;
+      border-color: #0794db;
+    }
+
+    .filtros input::placeholder {
+      color: #999;
+    }
+
+    .libros {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card-libro {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #0794db;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+    }
+
+    .card-libro h3 {
+      margin: 0 0 1rem 0;
+      font-size: 1.2rem;
+      color: #0794db;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .card-libro p {
+      font-size: 0.95rem;
+      margin: 0.4rem 0;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    .card-libro p strong {
+      color: #333;
+      font-weight: 600;
+    }
+
+    .estado-disponible {
+      color: #28a745 !important;
+      font-weight: 600;
+    }
+
+    .estado-prestado {
+      color: #dc3545 !important;
+      font-weight: 600;
+    }
+
+    .card-libro button {
+      margin-top: 1rem;
+      align-self: flex-start;
+      background-color: #0794db;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: "Quicksand", sans-serif;
+    }
+
+    .card-libro button:hover {
+      background-color: #0578b8;
+    }
+
+    .no-resultados {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+      background-color: #f6f6f6;
+      border-radius: 12px;
+      font-size: 1.1rem;
+    }
+
+    .contador-resultados {
+      margin-bottom: 1rem;
+      color: #666;
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    /* Navegación mejorada */
+    .menu ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .menu ul li {
+      margin: 0;
+    }
+
+    .menu ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+    }
+
+    .menu ul li a:hover {
+      background-color: #aad6ec42;
+      color: #0794db;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        padding: 1rem;
+      }
+
+      .header-catalogo {
+        margin: -1rem -1rem 1rem -1rem;
+        padding: 1.5rem 1rem;
+      }
+
+      .header-catalogo h1 {
+        font-size: 1.8rem;
+      }
+
+      .filtros {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .filtros input,
+      .filtros select {
+        min-width: 100%;
+      }
+
+      .libros {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .card-libro {
+        padding: 1.2rem;
+      }
+
+      .contador-resultados {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER ESTANDARIZADO PARA TODO EL SISTEMA -->
+<header>
+  <div class="logo">UNIVERSIDAD ICEL</div>
+  <nav class="menu">
+    <ul>
+      <li><a href="biblioteca.html">Inicio</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="lector_qr.html">Escanear QR</a></li>
+      <!-- Mostrar botones solo si NO hay usuario logueado -->
+      <div class="auth-buttons" id="authButtons">
+        <a href="#" class="btn-login" id="loginBtn">INICIAR SESIÓN</a>
+        <a href="#" class="btn-register" id="registerBtn">REGISTRARSE</a>
+      </div>
+      <!-- Mostrar información de usuario solo si HAY usuario logueado -->
+      <div class="user-info" id="userInfo" style="display: none;">
+        <span class="user-welcome" id="userWelcome"></span>
+        <a href="#" class="btn-logout" id="logoutBtn">CERRAR SESIÓN</a>
+      </div>
+    </ul>
+  </nav>
+</header>
+
+  <main>
+    <div class="header-catalogo">
+      <h1>Catálogo de Libros</h1>
+      <p>Explora nuestra colección de recursos académicos y bibliográficos</p>
+    </div>
+
+    <div class="filtros">
+      <input type="text" id="buscador" placeholder="Buscar por título o autor..." />
+      <select id="seccion">
+        <option value="">Todas las secciones</option>
+        <option value="Informatica">Informática</option>
+        <option value="Administracion">Administración</option>
+        <option value="Inglés">Inglés</option>
+        <option value="Salud">Salud</option>
+        <option value="General">General</option>
+        <option value="Historia">Historia</option>
+        <option value="Matemáticas">Matemáticas</option>
+      </select>
+    </div>
+
+    <div class="contador-resultados" id="contadorResultados"></div>
+    <div class="libros" id="contenedorLibros"></div>
+  </main>
+
+  <footer>
+    <p>Contactos: atencion@icel.edu.mx &nbsp;&nbsp; | &nbsp;&nbsp; Aviso de privacidad &nbsp;&nbsp; | &nbsp;&nbsp; Términos y condiciones</p>
+  </footer>
+
+  <script>
+    let libros = [];
+    let usuario = null;
+
+    // Verificar si hay usuario logueado
+    window.addEventListener('DOMContentLoaded', function() {
+      const usuarioData = localStorage.getItem('usuario');
+      if (!usuarioData) {
+        alert('Debes iniciar sesión para acceder al catálogo');
+        window.location.href = 'biblioteca.html';
+        return;
+      }
+      
+      usuario = JSON.parse(usuarioData);
+      cargarLibros();
+    });
+
+    async function cargarLibros() {
+      try {
+        const res = await fetch("http://localhost:5000/libros");
+        if (!res.ok) {
+          throw new Error('Error al cargar los libros');
+        }
+        libros = await res.json();
+        mostrarLibros(libros);
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById("contenedorLibros").innerHTML = 
+          '<div class="no-resultados">Error al cargar los libros. Intenta nuevamente.</div>';
+      }
+    }
+
+    function mostrarLibros(lista) {
+      const contenedor = document.getElementById("contenedorLibros");
+      const contador = document.getElementById("contadorResultados");
+      
+      // Actualizar contador
+      if (lista.length === 0) {
+        contador.textContent = "";
+        contenedor.innerHTML = '<div class="no-resultados">📚 No se encontraron libros con los criterios especificados.</div>';
+        return;
+      }
+      
+      contador.textContent = `Mostrando ${lista.length} libro${lista.length === 1 ? '' : 's'}`;
+      contenedor.innerHTML = "";
+
+      lista.forEach(libro => {
+        const card = document.createElement("div");
+        card.className = "card-libro";
+        
+        // Determinar clase del estado
+        const claseEstado = libro.estado === 'Disponible' ? 'estado-disponible' : 'estado-prestado';
+        
+        card.innerHTML = `
+          <div>
+            <h3>${libro.titulo || 'Título no disponible'}</h3>
+            <p><strong>Autor:</strong> ${libro.autores || "No especificado"}</p>
+            <p><strong>Sección:</strong> ${libro.seccion || "General"}</p>
+            <p><strong>Estado:</strong> <span class="${claseEstado}">${libro.estado || 'No disponible'}</span></p>
+          </div>
+          <button onclick="verDetalle(${libro.id_libro})">Ver detalles</button>
+        `;
+        contenedor.appendChild(card);
+      });
+    }
+
+    function verDetalle(id) {
+      window.location.href = `detalle_libro.html?id=${id}`;
+    }
+
+    function filtrarLibros() {
+      const texto = document.getElementById("buscador").value.toLowerCase().trim();
+      const seccion = document.getElementById("seccion").value;
+
+      const filtrados = libros.filter(libro => {
+        const coincideTexto = !texto || 
+                              (libro.titulo && libro.titulo.toLowerCase().includes(texto)) || 
+                              (libro.autores && libro.autores.toLowerCase().includes(texto));
+        const coincideSeccion = !seccion || libro.seccion === seccion;
+        return coincideTexto && coincideSeccion;
+      });
+
+      mostrarLibros(filtrados);
+    }
+
+    // Control de visibilidad del header según usuario logueado
+function actualizarHeader() {
+  const usuario = localStorage.getItem('usuario');
+  const authButtons = document.getElementById('authButtons');
+  const userInfo = document.getElementById('userInfo');
+  const userWelcome = document.getElementById('userWelcome');
+
+  if (usuario) {
+    const userData = JSON.parse(usuario);
+    authButtons.style.display = 'none';
+    userInfo.style.display = 'flex';
+    userWelcome.textContent = `Bienvenido, ${userData.nombre}`;
+  } else {
+    authButtons.style.display = 'flex';
+    userInfo.style.display = 'none';
+  }
+}
+
+function cerrarSesion() {
+  if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+    localStorage.removeItem('usuario');
+    window.location.href = 'biblioteca.html';
+  }
+}
+
+// Event listener para cerrar sesión
+document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+  e.preventDefault();
+  cerrarSesion();
+});
+
+// Actualizar header al cargar la página y después de verificar sesión
+window.addEventListener('DOMContentLoaded', function() {
+  const usuarioData = localStorage.getItem('usuario');
+  if (!usuarioData) {
+    alert('Debes iniciar sesión para acceder al catálogo');
+    window.location.href = 'biblioteca.html';
+    return;
+  }
+  
+  usuario = JSON.parse(usuarioData);
+  actualizarHeader();
+  cargarLibros();
+});
+
+    // Event listeners
+    document.getElementById("buscador").addEventListener("input", filtrarLibros);
+    document.getElementById("seccion").addEventListener("change", filtrarLibros);
+  </script>
+</body>
+</html>
